@@ -16,7 +16,37 @@ SHA-256 файла:
 829f44b4467097086c687d36d07d6ce982fa7262dd65a3337a0bebc5f58f06c0
 ```
 
-## Прошивка в Windows
+## Установка через M5Launcher
+
+Для M5Launcher используйте отдельный **app-only образ**:
+
+[Скачать magic8ball-rus-v1.0.0-m5stack-stamps3-app-only.bin](https://github.com/p0llywog/magic8ball-rus/releases/download/v1.0.0/magic8ball-rus-v1.0.0-m5stack-stamps3-app-only.bin)
+
+SHA-256:
+
+```text
+30973daa86428f75770c1b3dd1ad5cc9f9b7e21fb8262e2d9087a3703a6f5a99
+```
+
+### Установка с SD-карты
+
+1. Скопируйте app-only `.bin` на SD-карту с файловой системой FAT32.
+2. Вставьте SD-карту в устройство и откройте **M5Launcher**.
+3. Выберите раздел `SD`.
+4. Найдите файл прошивки, выберите его и нажмите `Install`.
+
+M5Launcher проверит образ и выберет подходящий app-раздел. После установки приложение можно будет запускать через Launcher.
+
+### Установка через WebUI или OTA
+
+- **WebUI:** откройте `WUI` в M5Launcher, перейдите в браузере по показанному адресу, загрузите app-only `.bin` и запустите обновление.
+- **OTA:** добавьте прямую ссылку на app-only `.bin` из релиза в избранное M5Launcher и запустите установку.
+
+Подробнее см. [документацию M5Launcher](https://github.com/bmorcelli/Launcher/wiki/Obtaining-binaries-to-launch).
+
+> **Важно:** app-only образ предназначен для M5Launcher. Не записывайте его через Esptool с адреса `0x0`: для прямой прошивки используйте полный образ из предыдущего раздела.
+
+## Прошивка через Esptool в Windows
 
 ### 1. Скачайте файл
 
