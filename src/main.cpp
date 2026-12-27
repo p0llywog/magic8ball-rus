@@ -22,7 +22,7 @@ const char* responses[] = {
   "Спроси\nпозже",
   "Лучше\nне говорить\nсейчас",
   "Не могу\nпредсказать\nсейчас",
-  "Сосредоточься\nи спроси\nснова",
+  "Сосредоточься\ни спроси\nснова",
 
   // Отрицательные
   "Не рассчитывай\nна это",
@@ -108,8 +108,10 @@ void setup() {
   auto cfg = M5.config();
   M5Cardputer.begin(cfg);
 
-  M5.Imu.begin();
+  // IMU уже инициализирован внутри M5Cardputer.begin(cfg).
   M5Cardputer.Display.setRotation(1);
+  M5Cardputer.Display.powerSaveOff();
+  M5Cardputer.Display.setBrightness(128);
   M5Cardputer.Display.setAttribute(lgfx::attribute::utf8_switch, false);
   M5Cardputer.Display.setFont(&DejaVuSans16CP1251);
   M5Cardputer.Display.setTextWrap(false, false);
